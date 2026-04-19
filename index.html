@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecnologia & Inovação</title>
+
+<style>
+:root{
+  --bg:#050814;
+  --card:rgba(255,255,255,0.06);
+  --stroke:rgba(0,180,255,0.25);
+  --neon:#00c8ff;
+  --text:#e6f1ff;
+  --muted:#93a4b8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #0a1630, var(--bg));
+  color:var(--text);
+}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:50px 20px 25px;
+}
+
+header h1{
+  font-size:2.6rem;
+  letter-spacing:1px;
+  color:var(--neon);
+  text-shadow:0 0 10px rgba(0,200,255,0.4);
+}
+
+header p{
+  color:var(--muted);
+  margin-top:10px;
+}
+
+/* NAV */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  padding:15px;
+  background:rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+  border-top:1px solid rgba(255,255,255,0.05);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+nav button{
+  background:none;
+  border:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:1rem;
+  position:relative;
+  padding:6px 4px;
+  transition:.3s;
+}
+
+nav button:hover{
+  color:var(--text);
+}
+
+nav button::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0%;
+  height:2px;
+  background:var(--neon);
+  transition:.3s;
+  box-shadow:0 0 8px var(--neon);
+}
+
+nav button:hover::after,
+nav button.active::after{
+  width:100%;
+}
+
+nav button.active{
+  color:var(--neon);
+}
+
+/* SEÇÕES */
+.tab{
+  display:none;
+  max-width:1000px;
+  margin:auto;
+  padding:50px 20px;
+  animation:fade .4s ease;
+}
+
+.tab.active{display:block;}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* CARD */
+.card{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  padding:22px;
+  margin-bottom:18px;
+  backdrop-filter: blur(12px);
+  transition:.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  border-color:var(--neon);
+  box-shadow:0 0 25px rgba(0,200,255,0.15);
+}
+
+h2{
+  color:var(--neon);
+  margin-bottom:10px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:18px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  border-top:1px solid rgba(255,255,255,0.05);
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Tecnologia & Inovação</h1>
+  <p>Conectando o presente ao futuro digital</p>
+</header>
+
+<nav>
+  <button class="tabBtn active" onclick="openTab('home')">Início</button>
+  <button class="tabBtn" onclick="openTab('impacto')">Impacto</button>
+  <button class="tabBtn" onclick="openTab('areas')">Áreas</button>
+  <button class="tabBtn" onclick="openTab('futuro')">Futuro</button>
+</nav>
+
+<section id="home" class="tab active">
+  <div class="card">
+    <h2>O que é tecnologia?</h2>
+    <p>É a aplicação do conhecimento científico para resolver problemas e melhorar a vida humana.</p>
+  </div>
+
+  <div class="card">
+    <h2>Importância</h2>
+    <p>A tecnologia está presente em tudo: comunicação, saúde, transporte e educação.</p>
+  </div>
+</section>
+
+<section id="impacto" class="tab">
+  <div class="card">
+    <h2>Impacto Global</h2>
+    <p>Ela conecta o mundo inteiro em tempo real e transforma economias e sociedades.</p>
+  </div>
+
+  <div class="card">
+    <h2>Vida Digital</h2>
+    <p>Hoje dependemos da tecnologia para trabalhar, estudar e nos comunicar.</p>
+  </div>
+</section>
+
+<section id="areas" class="tab">
+  <div class="grid">
+    <div class="card">
+      <h2>Saúde</h2>
+      <p>Diagnósticos mais rápidos e cirurgias assistidas por IA.</p>
+    </div>
+
+    <div class="card">
+      <h2>Educação</h2>
+      <p>Acesso global ao conhecimento com plataformas digitais.</p>
+    </div>
+
+    <div class="card">
+      <h2>Indústria</h2>
+      <p>Automação e robótica aumentando a produção.</p>
+    </div>
+
+    <div class="card">
+      <h2>Comunicação</h2>
+      <p>Mensagens instantâneas e redes globais.</p>
+    </div>
+  </div>
+</section>
+
+<section id="futuro" class="tab">
+  <div class="card">
+    <h2>Futuro Digital</h2>
+    <p>IA avançada, realidade aumentada e computação quântica vão redefinir tudo.</p>
+  </div>
+
+  <div class="card">
+    <h2>Desafios</h2>
+    <p>Privacidade, ética e segurança serão os maiores debates da próxima década.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Tecnologia & Inovação</p>
+</footer>
+
+<script>
+function openTab(tabId){
+  const tabs=document.querySelectorAll('.tab');
+  const btns=document.querySelectorAll('.tabBtn');
+
+  tabs.forEach(t=>t.classList.remove('active'));
+  btns.forEach(b=>b.classList.remove('active'));
+
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
